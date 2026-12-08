@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===== SEO ===== -->
+    <title>AM Visuals | Digital Presence Support</title>
+    <meta name="description"
+        content="AM Visuals — Digital Presence Support. Επαγγελματική φωτογράφιση, βιντεοσκόπηση, ηχοληψία, μοντάζ, web design, SEO & social media management." />
+    <meta name="keywords"
+        content="φωτογράφιση, βιντεοσκόπηση, ηχοληψία, μοντάζ, web design, SEO, social media management, AM Visuals" />
+    <meta name="author" content="AM Visuals" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://amvisuals.gr/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AM Visuals | Digital Presence Support" />
+    <meta property="og:description"
+        content="Φωτογράφιση, βίντεο, ήχος, web design & social media. Ένα στούντιο, όλες οι λύσεις." />
+    <meta property="og:image" content="./assets/logo/AM Visuals Trans.png" />
+    <meta property="og:url" content="https://amvisuals.gr/" />
+    <meta property="og:locale" content="el_GR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AM Visuals | Digital Presence Support" />
+    <meta name="twitter:description" content="Φωτογράφιση, βίντεο, ήχος, web design & social media." />
+
+    <link rel="icon" type="image/png" href="./assets/logo/AM Visuals Trans.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============ RESET & TOKENS ============ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --black: #050505;
+            --cream: #F5F0E2;
+            --yellow: #FFCA14;
+            --glass-bg: rgba(245, 240, 226, 0.06);
+            --glass-border: rgba(245, 240, 226, 0.14);
+            --glass-strong: rgba(245, 240, 226, 0.10);
+            --ease: cubic-bezier(.22, 1, .36, 1);
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--cream);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: var(--black)
+        }
+
+        /* Custom cursor glow */
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 202, 20, 0.08) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity .4s;
+            mix-blend-mode: screen;
+            will-change: transform;
+        }
+
+        /* ============ NAV ============ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(5, 5, 5, 0.35);
+            border-bottom: 1px solid rgba(245, 240, 226, 0.06);
+            transition: padding .4s var(--ease), background .4s;
+        }
+
+        .nav.scrolled {
+            padding: .7rem 2rem;
+            background: rgba(5, 5, 5, 0.7)
+        }
+
+        .nav__logo img {
+            height: 100px;
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(255, 202, 20, 0.15))
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 2rem;
+            font-size: .92rem;
+            font-weight: 500
+        }
+
+        .nav__links a {
+            position: relative;
+            padding: .3rem 0;
+            opacity: .8;
+            transition: opacity .3s
+        }
+
+        .nav__links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yellow);
+            transition: width .4s var(--ease);
+        }
+
+        .nav__links a:hover {
+            opacity: 1
+        }
+
+        .nav__links a:hover::after {
+            width: 100%
+        }
+
+        .nav__cta {
+            padding: .6rem 1.3rem;
+            border: 1px solid var(--yellow);
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .88rem;
+            color: var(--yellow);
+            transition: all .35s var(--ease);
+            position: relative;
+            overflow: hidden;
+            background: none;
+            cursor: pointer;
+        }
+
+        .nav__cta:hover {
+            background: var(--yellow);
+            color: var(--black);
+            box-shadow: 0 0 24px rgba(255, 202, 20, .45)
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: .4rem
+        }
+
+        .burger span {
+            width: 24px;
+            height: 2px;
+            background: var(--cream);
+            transition: .3s var(--ease)
+        }
+
+        /* ============ HERO (Centered) ============ */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9rem 2rem 5rem;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero__bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 50% 40%, rgba(255, 202, 20, 0.10), transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(245, 240, 226, 0.05), transparent 60%);
+        }
+
+        .hero__grid {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: .3;
+            background-image: linear-gradient(rgba(245, 240, 226, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 240, 226, 0.05) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at center, black, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 75%);
+        }
+
+        .hero__inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .45rem 1rem;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: .82rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            font-weight: 500;
+        }
+
+        .hero__eyebrow span.dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--yellow);
+            box-shadow: 0 0 10px var(--yellow);
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.7)
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero h1 .accent {
+            color: var(--yellow);
+            position: relative;
+            display: inline-block
+        }
+
+        .hero h1 .accent::after {
+            content: "";
+            position: absolute;
+            bottom: .08em;
+            left: 0;
+            height: .14em;
+            width: 100%;
+            background: var(--yellow);
+            opacity: .18;
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: underline 1.2s .9s var(--ease) forwards;
+        }
+
+        @keyframes underline {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        .hero__lead {
+            font-size: clamp(1rem, 1.35vw, 1.2rem);
+            max-width: 55ch;
+            opacity: .85;
+            margin-bottom: 2.4rem;
+            font-weight: 300;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: all .4s var(--ease);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn--primary {
+            background: var(--yellow);
+            color: var(--black)
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(255, 202, 20, .35)
+        }
+
+        .btn--ghost {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--cream);
+        }
+
+        .btn--ghost:hover {
+            background: var(--glass-strong);
+            transform: translateY(-3px)
+        }
+
+        .btn .arrow {
+            transition: transform .4s var(--ease)
+        }
+
+        .btn:hover .arrow {
+            transform: translateX(4px)
+        }
+
+        /* ============ TYPEWRITER STRIP ============ */
+        .typewriter-strip {
+            position: relative;
+            z-index: 2;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid rgba(245, 240, 226, 0.08);
+            border-bottom: 1px solid rgba(245, 240, 226, 0.08);
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+        }
+
+        .typewriter-inner {
+            max-width: 1280px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .8rem 1rem;
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 3vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -.01em;
+        }
+
+        .typewriter-label {
+            color: var(--cream);
+            white-space: nowrap
+        }
+
+        .typewriter-output {
+            color: var(--yellow);
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.2em;
+            min-width: 1px;
+        }
+
+        .typewriter-caret {
+            display: inline-block;
+            width: 4px;
+            height: 1.1em;
+            background: var(--yellow);
+            margin-left: .15em;
+            animation: blink 1s steps(2, start) infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            to {
+                visibility: hidden
+            }
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            position: relative;
+            padding: 7rem 2rem;
+            z-index: 2
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: .82rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.02em;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-sub {
+            max-width: 55ch;
+            opacity: .75;
+            font-size: 1.05rem;
+            font-weight: 300
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .text-center .section-sub {
+            margin: 0 auto
+        }
+
+        /* Reveal animation base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .9s var(--ease), transform .9s var(--ease)
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ============ SERVICES ============ */
+        .services-grid {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem;
+        }
+
+        .service {
+            position: relative;
+            padding: 2.2rem;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform .5s var(--ease), border-color .5s, background .5s;
+            cursor: pointer;
+        }
+
+        .service::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 202, 20, .5), transparent 50%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity .5s;
+        }
+
+        .service:hover {
+            transform: translateY(-6px);
+            background: var(--glass-strong)
+        }
+
+        .service:hover::before {
+            opacity: 1
+        }
+
+        .service__icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 202, 20, .1);
+            border: 1px solid rgba(255, 202, 20, .25);
+            margin-bottom: 1.4rem;
+            transition: transform .5s var(--ease), background .5s;
+        }
+
+        .service:hover .service__icon {
+            transform: rotate(-8deg) scale(1.08);
+            background: rgba(255, 202, 20, .2)
+        }
+
+        .service__icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--yellow);
+            fill: none;
+            stroke-width: 1.8
+        }
+
+        .service h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: .6rem;
+            font-weight: 600
+        }
+
+        .service p {
+            opacity: .72;
+            font-size: .95rem;
+            font-weight: 300
+        }
+
+        /* ============ PROCESS (Interactive Boardgame) ============ */
+        .process {
+            background: linear-gradient(180deg, transparent, rgba(255, 202, 20, .03), transparent);
+            overflow: hidden;
+        }
+
+        .process-game-container {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .process-step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step.active {
+            display: flex;
+            animation: slideInRight .6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .step__num {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--yellow);
+            border: 2px solid var(--yellow);
+            color: var(--black);
+            box-shadow: 0 15px 35px rgba(255, 202, 20, .3);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .step__num::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 202, 20, .3);
+            animation: pulseRing 2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .process-step h4 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: .8rem;
+            font-weight: 600;
+            color: var(--yellow)
+        }
+
+        .process-step p {
+            font-size: 1.05rem;
+            opacity: .8;
+            font-weight: 300;
+            max-width: 400px;
+            margin-bottom: 2.5rem
+        }
+
+        /* Process Buttons */
+        .process-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            z-index: 10;
+        }
+
+        .btn-next {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: .9rem 2rem;
+            border-radius: 999px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all .3s var(--ease);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .btn-next:hover {
+            background: var(--yellow);
+            color: var(--black);
+            border-color: var(--yellow);
+            box-shadow: 0 10px 20px rgba(255, 202, 20, .2);
+        }
+
+        /* Handshake Finale */
+        .handshake-overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--black);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s;
+        }
+
+        .handshake-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .handshake-anim {
+            font-size: 5rem;
+            line-height: 1;
+            animation: handshakeAnim 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes handshakeAnim {
+            0% {
+                transform: scale(0) rotate(-30deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .handshake-overlay h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--yellow);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeUp .5s .8s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        /* ============ MARQUEE ============ */
+        .marquee {
+            position: relative;
+            padding: 2.5rem 0;
+            overflow: hidden;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255, 202, 20, .03);
+        }
+
+        .marquee__track {
+            display: flex;
+            gap: 3rem;
+            white-space: nowrap;
+            animation: scroll 30s linear infinite;
+            width: max-content
+        }
+
+        .marquee:hover .marquee__track {
+            animation-play-state: paused
+        }
+
+        .marquee__item {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2.6rem);
+            font-weight: 700;
+            opacity: .35;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            letter-spacing: -.01em;
+        }
+
+        .marquee__item::after {
+            content: "✦";
+            color: var(--yellow);
+            opacity: 1;
+            font-size: .7em
+        }
+
+        @keyframes scroll {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ============ PARTNERS ============ */
+        .partners {
+            padding: 6rem 2rem;
+            overflow: hidden;
+            position: relative;
+            z-index: 2
+        }
+
+        .partners__head {
+            max-width: 1280px;
+            margin: 0 auto 3rem;
+            text-align: center
+        }
+
+        .partners__head .section-label {
+            margin-bottom: .8rem
+        }
+
+        .partners__head .section-title {
+            margin-bottom: 0;
+            font-size: clamp(1.6rem, 3vw, 2.4rem)
+        }
+
+        .partners__marquee {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+
+        .partners__track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: partnersScroll 20s linear infinite;
+            align-items: center;
+        }
+
+        .partners__marquee:hover .partners__track {
+            animation-play-state: paused
+        }
+
+        .partner-logo {
+            flex: 0 0 auto;
+            height: 100px;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1rem;
+            opacity: .5;
+            filter: grayscale(1);
+            transition: opacity .4s var(--ease), filter .4s var(--ease), transform .4s var(--ease);
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.08)
+        }
+
+        .partner-logo img {
+            max-height: 100px;
+            max-width: 220px;
+            width: auto;
+            height: auto;
+            object-fit: contain
+        }
+
+        @keyframes partnersScroll {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ============ CTA ============ */
+        .cta {
+            padding: 8rem 2rem;
+            text-align: center
+        }
+
+        .cta__box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(245, 240, 226, 0.08), rgba(245, 240, 226, 0.02));
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .cta__box::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 202, 20, .12), transparent 50%);
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .cta__box>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 1.4rem;
+            letter-spacing: -.02em
+        }
+
+        .cta p {
+            opacity: .8;
+            max-width: 50ch;
+            margin: 0 auto 2.4rem;
+            font-weight: 300;
+            font-size: 1.05rem
+        }
+
+        .cta__actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            padding: 3rem 1rem 1rem;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 2
+        }
+
+        .footer__inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem
+        }
+
+        .footer__logo img {
+            height: 100px
+        }
+
+        .footer__links {
+            display: flex;
+            gap: 2rem;
+            font-size: .9rem;
+            opacity: .7
+        }
+
+        .footer__links a:hover {
+            color: var(--yellow)
+        }
+
+        .footer__copy {
+            width: 100%;
+            text-align: center;
+            margin-top: 3rem;
+            font-size: .8rem;
+            opacity: .4
+        }
+
+        .copyright-link {
+            /* Χρησιμοποιούμε το βασικό κίτρινο, αλλά το κάνουμε να φαίνεται πιο φωτεινό */
+            color: #FFD700;
+            /* Ένα πιο φωτεινό, "ηλεκτρικό" κίτρινο */
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 202, 20, 0.4);
+            /* Μια μόνιμη απαλή λάμψη */
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        .copyright-link:hover {
+            /* Στο hover γίνεται ακόμα πιο φωτεινό (σχεδόν λευκό-κίτρινο) */
+            color: #FFF176;
+            /* Πολύ δυνατό, multi-layered glow */
+            text-shadow: 0 0 15px rgba(255, 202, 20, 1),
+                0 0 30px rgba(255, 202, 20, 0.8),
+                0 0 50px rgba(255, 202, 20, 0.6),
+                0 0 80px rgba(255, 202, 20, 0.4);
+            transform: scale(1.08);
+            letter-spacing: 0.5px;
+            /* Μια μικρή αύξηση του κενού για να "αναπνέει" */
+        }
+
+        /* ============ MODALS (Terms & Privacy) ============ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s var(--ease);
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #0a0a0a;
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s var(--ease);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--yellow);
+        }
+
+        .modal-close {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--cream);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--yellow);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: rgba(245, 240, 226, 0.8);
+        }
+
+        .modal-body h3 {
+            color: var(--cream);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+        }
+
+        .modal-body ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Custom Scrollbar για το modal */
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: var(--yellow);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media(max-width:960px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .hero h1 {
+                font-size: clamp(2.5rem, 8vw, 4rem)
+            }
+        }
+
+        @media(max-width:768px) {
+
+            /* --- NAVIGATION --- */
+            .nav {
+                padding: .9rem 1.2rem
+            }
+
+            .nav__links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(5, 5, 5, .98);
+                backdrop-filter: blur(20px);
+                padding: 1rem 1.5rem;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all .3s var(--ease);
+                border-bottom: 1px solid var(--glass-border);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav__links.open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible
+            }
+
+            .nav__links a {
+                padding: 1rem 0;
+                border-bottom: 1px solid rgba(245, 240, 226, .06);
+                width: 100%;
+                text-align: center
+            }
+
+            .burger {
+                display: flex
+            }
+
+            .nav__cta {
+                display: none
+            }
+
+            /* --- SECTIONS & HERO --- */
+            section {
+                padding: 5rem 1.2rem
+            }
+
+            .hero {
+                padding: 7rem 1.2rem 4rem
+            }
+
+            .hero__actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto
+            }
+
+            .btn {
+                width: 100%
+            }
+
+            /* Τα κουμπιά γίνονται full-width για ευκολία στο πάτημα */
+
+            /* --- TYPEWRITER --- */
+            .typewriter-strip {
+                padding: 2rem 1rem
+            }
+
+            .typewriter-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: .4rem
+            }
+
+            /* --- SERVICES --- */
+            .services-grid {
+                grid-template-columns: 1fr
+            }
+
+            /* --- PROCESS (Boardgame) --- */
+            .process-step h4 {
+                font-size: 1.4rem
+            }
+
+            .step__num {
+                width: 70px;
+                height: 70px;
+                font-size: 1.4rem
+            }
+
+            .handshake-anim {
+                font-size: 4rem
+            }
+
+            .handshake-overlay h3 {
+                font-size: 1.5rem
+            }
+
+            /* --- CTA --- */
+            .cta__box {
+                padding: 3rem 1.5rem
+            }
+
+            .cta__actions {
+                flex-direction: column
+            }
+
+            /* --- FOOTER --- */
+            .footer__inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem
+            }
+
+            .footer__links {
+                flex-direction: column;
+                gap: 1rem
+            }
+
+            /* --- PARTNERS (Τα μεγαλύτερα λογότυπα & κενά για κινητό) --- */
+            .cursor-glow {
+                display: none
+            }
+
+            /* Απενεργοποίηση του glow στο κινητό για performance */
+
+            .partner-logo {
+                height: 70px;
+                /* Αυξημένο από 40px */
+                min-width: 150px;
+                /* Αυξημένο από 100px */
+            }
+
+            .partner-logo img {
+                max-height: 70px;
+                /* Αυξημένο από 40px */
+                max-width: 160px;
+            }
+
+            .partners__track {
+                gap: 2px;
+                animation: partnersScroll 10s linear infinite;
+            }
+
+            /* Αυξημένο κενό για να αναπνέουν τα μεγαλύτερα λογότυπα */
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav__logo">
+            <img src="./assets/logo/AM Visuals Trans.png" alt="AM Visuals logo" />
+        </a>
+        <div class="nav__links" id="navLinks">
+            <a href="#services">Υπηρεσίες</a>
+            <a href="#process">Διαδικασία</a>
+            <a href="#partners">Συνεργάτες</a>
+            <a href="#contact">Επικοινωνία</a>
+        </div>
+        <button class="nav__cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Ας
+            μιλήσουμε</button>
+        <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero__bg"></div>
+        <div class="hero__grid"></div>
+        <div class="hero__inner">
+            <div class="hero__eyebrow reveal">
+                <span class="dot"></span> Digital Presence Support
+            </div>
+            <h1 class="reveal">
+                Κάνουμε τη<br>ματιά σου<br><span class="accent">να μετράει.</span>
+            </h1>
+            <p class="hero__lead reveal">
+                Φωτογράφιση, βίντεο, ήχος, web design και social media — όλα κάτω από
+                μία στέγη, με μία αισθητική. Για επαγγελματίες που θέλουν να ξεχωρίζουν.
+            </p>
+            <div class="hero__actions reveal">
+                <a href="#contact" class="btn btn--primary">Ξεκίνα το project <span class="arrow">→</span></a>
+                <a href="#services" class="btn btn--ghost">Δες τις υπηρεσίες</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TYPEWRITER STRIP -->
+    <div class="typewriter-strip" aria-label="Υπηρεσίες">
+        <div class="typewriter-inner">
+            <span class="typewriter-label">Υπηρεσίες</span>
+            <span class="typewriter-output" id="twOutput" aria-live="polite"></span>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-label">Τι προσφέρουμε</span>
+                <h2 class="section-title">Όλα όσα χρειάζεσαι<br>για να φαίνεσαι.</h2>
+                <p class="section-sub">
+                    Από το πρώτο κλικ μέχρι το τελικό render — αναλαμβάνουμε κάθε στάδιο
+                    της οπτικής σου ταυτότητας.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                    </div>
+                    <h3>Φωτογράφιση</h3>
+                    <p>Φαγητά, ποτά, ιατροί & επαγγελματίες. Εικόνες που μιλάνε πριν το κείμενο.</p>
+                </article>
+
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="6" width="14" height="12" rx="2" />
+                            <path d="M22 8l-6 4 6 4V8z" />
+                        </svg>
+                    </div>
+                    <h3>Βιντεοσκόπηση</h3>
+                    <p>Κινηματογραφικό βίντεο για brand, προϊόν ή προσωπικό — με σενάριο, όχι με τύχη.</p>
+                </article>
+
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20M8 6v12M16 6v12M4 10v4M20 10v4" />
+                        </svg>
+                    </div>
+                    <h3>Ηχοληψία</h3>
+                    <p>Καθαρός ήχος, σωστή ισορροπία. Γιατί το βίντεο χωρίς ήχο είναι μισό.</p>
+                </article>
+
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 6h20v12H2zM7 18l5-6 5 6" />
+                            <circle cx="8" cy="10" r="1.5" />
+                        </svg>
+                    </div>
+                    <h3>Μοντάζ Εικόνας & Ήχου</h3>
+                    <p>Ρυθμός, χρώμα, συναίσθημα. Το τελικό cut που κάνει τη διαφορά.</p>
+                </article>
+
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M9 21V9" />
+                        </svg>
+                    </div>
+                    <h3>Web Design</h3>
+                    <p>Καθαρές, γρήγορες, responsive ιστοσελίδες που δουλεύουν σαν portfolio.</p>
+                </article>
+
+                <article class="service reveal">
+                    <div class="service__icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 3a15 15 0 010 18M3 12h18" />
+                        </svg>
+                    </div>
+                    <h3>SEO & Social Media</h3>
+                    <p>Basic SEO και social media management — ώστε να σε βρίσκουν και να σε θυμούνται.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS (Interactive Boardgame) -->
+    <section id="process" class="process">
+        <div class="container text-center reveal">
+            <span class="section-label">Διαδικασία</span>
+            <h2 class="section-title">Απλή. Ξεκάθαρη.<br>Χωρίς εκπλήξεις.</h2>
+            <p class="section-sub">Πάτα "Επόμενο Βήμα" για να δεις πώς δουλεύουμε βήμα-βήμα.</p>
+
+            <div class="process-game-container" id="processContainer">
+
+                <!-- Step 1 -->
+                <div class="process-step active" data-step="1">
+                    <div class="step__num">01</div>
+                    <h4>Κουβέντα</h4>
+                    <p>Ακούμε τι θέλεις και τι έχεις ανάγκη. Στήνουμε τη βάση της συνεργασίας.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-step" data-step="2">
+                    <div class="step__num">02</div>
+                    <h4>Concept</h4>
+                    <p>Δημιουργούμε το moodboard, το σενάριο και το πλάνο δράσης.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-step" data-step="3">
+                    <div class="step__num">03</div>
+                    <h4>Προκαταβολή 50%</h4>
+                    <p>Κλειδώνουμε το project και ξεκινάμε την παραγωγή.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="process-step" data-step="4">
+                    <div class="step__num">04</div>
+                    <h4>Παραγωγή</h4>
+                    <p>Γυρίσματα, φωτογραφίσεις, ηχοληψίες. Η μαγεία συμβαίνει εδώ.</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="process-step" data-step="5">
+                    <div class="step__num">05</div>
+                    <h4>Επεξεργασία</h4>
+                    <p>Μοντάζ, retouch, color grading. Γυαλίζουμε το αποτέλεσμα.</p>
+                </div>
+                <!-- Step 6 -->
+                <div class="process-step" data-step="6">
+                    <div class="step__num">06</div>
+                    <h4>Παράδοση</h4>
+                    <p>Σου παραδίδουμε το υλικό έτοιμο και optimized για κάθε πλατφόρμα.</p>
+                </div>
+                <!-- Step 7 -->
+                <div class="process-step" data-step="7">
+                    <div class="step__num">07</div>
+                    <h4>Πληρωμή 50%</h4>
+                    <p>Εξόφληση του υπολοίπου και επίσημη ολοκλήρωση.</p>
+                </div>
+
+                <!-- Handshake Finale Overlay -->
+                <div class="handshake-overlay" id="handshakeOverlay">
+                    <div class="handshake-anim">🤝</div>
+                    <h3>Συμφωνήσαμε! Πάμε να το φτιάξουμε.</h3>
+                </div>
+
+                <!-- Controls -->
+                <div class="process-controls">
+                    <button class="btn-next" id="btnNext">Επόμενο Βήμα <span class="arrow">→</span></button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack">
+            <span class="marquee__item">Φωτογράφιση</span>
+            <span class="marquee__item">Βίντεο</span>
+            <span class="marquee__item">Ήχος</span>
+            <span class="marquee__item">Μοντάζ</span>
+            <span class="marquee__item">Web Design</span>
+            <span class="marquee__item">SEO</span>
+            <span class="marquee__item">Social Media</span>
+        </div>
+    </div>
+
+    <!-- PARTNERS -->
+    <section id="partners" class="partners">
+        <div class="partners__head reveal">
+            <span class="section-label">Συνεργάτες</span>
+            <h2 class="section-title">Μαζί τους<br>γινόμαστε καλύτεροι.</h2>
+        </div>
+        <div class="partners__marquee">
+            <div class="partners__track" id="partnersTrack">
+                <!-- Τα logos θα φορτωθούν από το JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta">
+        <div class="cta__box reveal">
+            <h2>Έχεις μια ιδέα;<br>Ας τη <span style="color:var(--yellow)">δούμε.</span></h2>
+            <p>Πες μας δυο λόγια για το project σου και θα επιστρέψουμε με πρόταση μέσα σε 24 ώρες.</p>
+            <div class="cta__actions">
+                <a href="mailto:contact.amvisuals@gmail.com" class="btn btn--primary" id="mailBtn">Στείλε email <span
+                        class="arrow">→</span></a>
+                <a href="tel:+306988897754" class="btn btn--ghost">Κάλεσέ μας</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer__inner">
+            <div class="footer__logo">
+                <img src="./assets/logo/AM Visuals Trans.png" alt="AM Visuals" />
+            </div>
+            <div class="footer__links">
+                <a href="#services">Υπηρεσίες</a>
+                <a href="#process">Διαδικασία</a>
+                <a href="#partners">Συνεργάτες</a>
+                <a href="#contact">Επικοινωνία</a>
+                <a href="#" onclick="openModal('termsModal'); return false;">Όροι Χρήσης</a>
+                <a href="#" onclick="openModal('privacyModal'); return false;">Πολιτική Απορρήτου</a>
+            </div>
+            <div class="footer__copy">© <span id="year"></span> <a href="https://www.instagram.com/am_visuals"
+                    target="_blank" rel="noopener noreferrer" class="copyright-link">AM Visuals</a>. Όλα τα δικαιώματα
+                διατηρούνται.</div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Όροι Χρήσης</h2>
+                <button class="modal-close" onclick="closeModal('termsModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Καλώς ήρθατε στην ιστοσελίδα της <strong>AM Visuals</strong>. Με την πρόσβαση και χρήση αυτού του
+                    ιστότοπου, συμφωνείτε με τους παρακάτω όρους. Εάν δεν συμφωνείτε, παρακαλούμε να μην χρησιμοποιείτε
+                    την ιστοσελίδα.</p>
+
+                <h3>1. Πνευματικά Δικαιώματα</h3>
+                <p>Το σύνολο του περιεχομένου (κείμενα, φωτογραφίες, βίντεο, γραφικά, λογότυπα) αποτελεί πνευματική
+                    ιδιοκτησία της AM Visuals ή των συνεργατών της και προστατεύεται από την ελληνική και ευρωπαϊκή
+                    νομοθεσία. Απαγορεύεται η αναπαραγωγή, διανομή ή τροποποίησή του χωρίς έγγραφη άδεια.</p>
+
+                <h3>2. Χρήση Υπηρεσιών</h3>
+                <p>Οι υπηρεσίες που παρέχονται μέσω της ιστοσελίδας (φωτογράφιση, βιντεοσκόπηση, web design, κλπ.)
+                    διέπονται από ξεχωριστές συμβάσεις συνεργασίας. Η αποστολή αιτήματος μέσω email ή τηλεφώνου δεν
+                    δεσμεύει την AM Visuals μέχρι την επίσημη έγκριση του project.</p>
+
+                <h3>3. Περιορισμός Ευθύνης</h3>
+                <p>Καταβάλλουμε κάθε δυνατή προσπάθεια για την ακρίβεια των πληροφοριών. Ωστόσο, η AM Visuals δεν φέρει
+                    ευθύνη για τυχόν ανακρίβειες, τεχνικά προβλήματα ή διακοπές της λειτουργίας του ιστότοπου.</p>
+
+                <h3>4. Σύνδεσμοι προς Τρίτους</h3>
+                <p>Η ιστοσελίδα μπορεί να περιέχει συνδέσμους προς εξωτερικούς ιστότοπους (π.χ. συνεργάτες). Δεν φέρουμε
+                    ευθύνη για το περιεχόμενο ή τις πολιτικές απορρήτου αυτών των ιστότοπων.</p>
+
+                <h3>5. Εφαρμοστέο Δίκαιο</h3>
+                <p>Οι παρόντες όροι διέπονται από το ελληνικό δίκαιο. Για οποιαδήποτε διαφορά, αρμόδια είναι τα
+                    δικαστήρια της Ελλάδας.</p>
+
+                <p style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.6;">Τελευταία ενημέρωση: <span
+                        id="termsDate"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Πολιτική Απορρήτου</h2>
+                <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Η <strong>AM Visuals</strong> σέβεται την ιδιωτικότητά σας και δεσμεύεται να προστατεύει τα προσωπικά
+                    σας δεδομένα, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR - ΕΕ 2016/679).</p>
+
+                <h3>1. Ποια Δεδομένα Συλλέγουμε</h3>
+                <p>Συλλέγουμε μόνο τα απαραίτητα δεδομένα για την επικοινωνία και την παροχή των υπηρεσιών μας, όπως:
+                </p>
+                <ul>
+                    <li>Ονοματεπώνυμο</li>
+                    <li>Διεύθυνση email</li>
+                    <li>Αριθμός τηλεφώνου</li>
+                    <li>Πληροφορίες σχετικά με το project σας</li>
+                </ul>
+
+                <h3>2. Πώς Χρησιμοποιούμε τα Δεδομένα σας</h3>
+                <p>Τα δεδομένα σας χρησιμοποιούνται αποκλειστικά για:</p>
+                <ul>
+                    <li>Την απάντηση σε αιτήματά σας και την επικοινωνία μαζί σας.</li>
+                    <li>Την εκτέλεση των συμφωνημένων υπηρεσιών (π.χ. αποστολή προσφοράς, παράδοση υλικού).</li>
+                    <li>Τη βελτίωση των υπηρεσιών μας (ανώνυμα στατιστικά).</li>
+                </ul>
+
+                <h3>3. Διαμοιρασμός Δεδομένων</h3>
+                <p>Δεν πωλούμε, δεν ενοικιάζουμε και δεν διαμοιραζόμαστε τα προσωπικά σας δεδομένα με τρίτους, εκτός εάν
+                    απαιτείται από το νόμο ή εάν είναι απαραίτητο για την εκτέλεση της υπηρεσίας (π.χ. αποστολή αρχείων
+                    μέσω πλατφόρμας cloud).</p>
+
+                <h3>4. Cookies</h3>
+                <p>Η ιστοσελίδα μας μπορεί να χρησιμοποιεί cookies για τη βελτίωση της εμπειρίας πλοήγησης. Μπορείτε να
+                    ρυθμίσετε τον browser σας ώστε να τα απορρίπτει, αν το επιθυμείτε.</p>
+
+                <h3>5. Τα Δικαιώματά σας</h3>
+                <p>Έχετε το δικαίωμα να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των προσωπικών σας δεδομένων, καθώς και
+                    να εναντιωθείτε στην επεξεργασία τους. Για οποιοδήποτε αίτημα, επικοινωνήστε μαζί μας στο
+                    <strong>contact.amvisuals@gmail.com</strong>.</p>
+
+                <h3>6. Ασφάλεια</h3>
+                <p>Λαμβάνουμε κατάλληλα τεχνικά και οργανωτικά μέτρα για την προστασία των δεδομένων σας από μη
+                    εξουσιοδοτημένη πρόσβαση, απώλεια ή καταστροφή.</p>
+
+                <p style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.6;">Τελευταία ενημέρωση: <span
+                        id="privacyDate"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ================= CURSOR GLOW ================= */
+        const glow = document.getElementById('cursorGlow');
+        let gx = window.innerWidth / 2, gy = window.innerHeight / 2, cx = gx, cy = gy;
+        window.addEventListener('mousemove', e => { gx = e.clientX; gy = e.clientY; });
+        (function loop() {
+            cx += (gx - cx) * 0.08; cy += (gy - cy) * 0.08;
+            glow.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+            requestAnimationFrame(loop);
+        })();
+
+        /* ================= NAV SCROLL & MOBILE MENU ================= */
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        /* ================= REVEAL ON SCROLL ================= */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = (i % 6) * 80 + 'ms';
+            io.observe(el);
+        });
+
+        /* ================= MARQUEE DUPLICATE ================= */
+        const track = document.getElementById('marqueeTrack');
+        track.innerHTML += track.innerHTML;
+
+        /* ================= TYPEWRITER (Slow -> Pause -> Delete -> Next) ================= */
+        (function initTypewriter() {
+            const output = document.getElementById('twOutput');
+            if (!output) return;
+
+            const items = [
+                "Φωτογραφίας",
+                "Βίντεο",
+                "Ηχοληψίας",
+                "Μοντάζ",
+                "Web Design",
+                "Basic SEO Optimization",
+                "Social Media Management"
+            ];
+
+            const caret = document.createElement('span');
+            caret.className = 'typewriter-caret';
+            output.appendChild(caret);
+
+            let currentIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            const TYPE_SPEED = 100;
+            const DELETE_SPEED = 50;
+            const PAUSE_FULL = 1500;
+
+            function type() {
+                const currentWord = items[currentIndex];
+
+                if (isDeleting) {
+                    output.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    output.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                output.appendChild(caret);
+
+                let typeSpeed = isDeleting ? DELETE_SPEED : TYPE_SPEED;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    isDeleting = true;
+                    typeSpeed = PAUSE_FULL;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    currentIndex = (currentIndex + 1) % items.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            setTimeout(type, 500);
+        })();
+
+        /* ================= PARTNERS LOGOS ================= */
+        (function initPartners() {
+            const partnersTrack = document.getElementById('partnersTrack');
+            if (!partnersTrack) return;
+
+            // 👇 ΕΔΩ ΒΑΖΕΙΣ ΤΑ LOGOS ΚΑΙ ΤΑ LINKS ΤΟΥΣ
+            const logos = [
+                {
+                    src: './assets/partners/Euaggelia Zervou Website logo.png',
+                    alt: 'Euaggelia Zervou',
+                    url: 'https://evangeliazervou.gr/' // <-- ΒΑΛΕ ΕΔΩ ΤΟ LINK ΤΗΣ
+                },
+                {
+                    src: './assets/partners/Ladybug Cooking Logo (White).png',
+                    alt: 'Ladybug Cooking',
+                    url: 'https://ladybugcooking.gr/' // <-- ΒΑΛΕ ΕΔΩ ΤΟ LINK ΤΟΥΣ
+                },
+                {
+                    src: './assets/partners/Saycheese Studio Logo.png', // <-- Το νέο όνομα που συζητήσαμε
+                    alt: 'Saycheese Studio',
+                    url: 'https://www.saycheese.gr/' // <-- ΒΑΛΕ ΕΔΩ ΤΟ LINK ΤΟΥΣ
+                },
+                {
+                    src: './assets/partners/KYZ NAILS NEW LOGO.png',
+                    alt: 'KYZ Nails',
+                    url: 'https://mznproduction.github.io/KYZ_Nails/' // <-- ΒΑΛΕ ΕΔΩ ΤΟ LINK ΤΟΥΣ
+                }
+            ];
+
+            const list = logos.length ? logos : [
+                { src: '', alt: 'Partner 1', url: '' }, { src: '', alt: 'Partner 2', url: '' },
+                { src: '', alt: 'Partner 3', url: '' }, { src: '', alt: 'Partner 4', url: '' }
+            ];
+
+            partnersTrack.innerHTML = '';
+
+            [...list, ...list].forEach(p => {
+                // Δημιουργούμε ένα <a> (link) αντί για απλό <div>
+                const el = document.createElement('a');
+                el.className = 'partner-logo';
+
+                // Αν υπάρχει url, το βάζουμε στο href και ανοίγει σε νέα καρτέλα
+                if (p.url) {
+                    el.href = p.url;
+                    el.target = '_blank';
+                    el.rel = 'noopener noreferrer'; // Θέμα ασφαλείας
+                }
+
+                if (p.src) {
+                    const img = document.createElement('img');
+                    img.src = p.src;
+                    img.alt = p.alt || 'Partner logo';
+                    img.loading = 'lazy';
+                    el.appendChild(img);
+                } else {
+                    el.style.border = '1px dashed rgba(245,240,226,0.2)';
+                    el.style.borderRadius = '12px';
+                    el.innerHTML = '<span style="opacity:.3;font-size:.8rem;letter-spacing:.1em;">LOGO</span>';
+                }
+                partnersTrack.appendChild(el);
+            });
+        })();
+
+        /* ================= PROCESS BOARDGAME LOGIC ================= */
+        const steps = document.querySelectorAll('.process-step');
+        const btnNext = document.getElementById('btnNext');
+        const handshakeOverlay = document.getElementById('handshakeOverlay');
+        let currentStep = 0;
+        let autoResetTimeout = null;
+
+        btnNext.addEventListener('click', () => {
+            // Αν είμαστε στο τελευταίο βήμα, δείξε το handshake
+            if (currentStep === steps.length - 1) {
+                handshakeOverlay.classList.add('show');
+                btnNext.style.display = 'none';
+
+                // Μετά από 4 δευτερόλεπτα, κάνε reset στην αρχή
+                autoResetTimeout = setTimeout(() => {
+                    // 1. Κλείσε το overlay
+                    handshakeOverlay.classList.remove('show');
+
+                    // 2. Κάνε reset το τρέχον βήμα
+                    steps[currentStep].classList.remove('active');
+                    currentStep = 0;
+                    steps[currentStep].classList.add('active');
+
+                    // 3. Επανάφερε το κουμπί στην αρχική του κατάσταση
+                    btnNext.style.display = 'flex';
+                    btnNext.innerHTML = 'Επόμενη Πίστα <span class="arrow">→</span>';
+                    btnNext.style.background = '';
+                    btnNext.style.color = '';
+                }, 4000);
+
+                return;
+            }
+
+            // Κρύβουμε το τρέχον
+            steps[currentStep].classList.remove('active');
+
+            // Πάμε στο επόμενο
+            currentStep++;
+            steps[currentStep].classList.add('active');
+
+            // Αν φτάσαμε στο τελευταίο, αλλάζουμε το κείμενο του κουμπιού
+            if (currentStep === steps.length - 1) {
+                btnNext.innerHTML = 'Κλείσιμο Συμφωνίας 🤝';
+                btnNext.style.background = 'var(--yellow)';
+                btnNext.style.color = 'var(--black)';
+            }
+        });
+
+        /* ================= YEAR ================= */
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* ================= CLICK RIPPLE ================= */
+        document.addEventListener('click', e => {
+            const el = e.target.closest('a, button, .service');
+            if (!el) return;
+            const r = el.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.style.cssText = `
+    position:absolute;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;
+    width:0;height:0;border-radius:50%;background:rgba(255,202,20,.3);
+    transform:translate(-50%,-50%);pointer-events:none;z-index:9;
+    animation:rippleAnim .6s ease-out forwards;
+  `;
+            if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+            el.style.overflow = 'hidden';
+            el.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `@keyframes rippleAnim{to{width:300px;height:300px;opacity:0}}`;
+        document.head.appendChild(style);
+        /* ================= MODALS (Terms & Privacy) ================= */
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden'; // Σταματάει το scroll της σελίδας
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = ''; // Επαναφέρει το scroll
+        }
+
+        // Κλείσιμο με κλικ έξω από το modal
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // Κλείσιμο με το πλήκτρο Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.open').forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        // Ενημέρωση ημερομηνίας στα modals
+        const today = new Date().toLocaleDateString('el-GR', { year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('termsDate').textContent = today;
+        document.getElementById('privacyDate').textContent = today;
+    </script>
+</body>
+
+</html>
